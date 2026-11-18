@@ -1,0 +1,11 @@
+---
+- name: "Ensure claude config dir exist"
+  file:
+    path: "{{ local_home }}/.claude"
+    state: directory
+
+- name: "Create a symlink to the claude CLAUDE.md file"
+  file:
+    src: "{{ role_path }}/files/config/claude/CLAUDE.md"
+    dest: "{{ local_home }}/.claude/CLAUDE.md"
+    state: link
