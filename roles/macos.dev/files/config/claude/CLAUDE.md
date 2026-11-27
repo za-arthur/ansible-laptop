@@ -8,7 +8,8 @@ Always use the Task tool to delegate work to subagents with the appropriate mode
 
 ## Command usage
 
-Use the `rtk` wrapper when running commands such as `git`, `gh`, `ls`, `tree`, `cat`, `read`, `grep`, `find`, `pip`, etc.
+- Use the `rtk` wrapper when running commands such as `git`, `gh`, `ls`, `tree`, `cat`, `read`, `grep`, `find`, `pip`, etc.
+- If I ask a question, answer the question WITHOUT taking action.
 
 ## Remote git
 
