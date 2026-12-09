@@ -1,0 +1,50 @@
+{
+  "disableArtifact" : true,
+  "disableBundledSkills" : true,
+  "disableClaudeAiConnectors" : true,
+  "disableRemoteControl" : true,
+  "disableWorkflows" : true,
+  "effortLevel" : "medium",
+  "enabledPlugins" : {
+    "superpowers@claude-plugins-official" : false
+  },
+  "model" : "opus",
+  "permissions" : {
+    "deny" : [
+      "DesignSync",
+      "NotebookEdit",
+      "SendMessage",
+      "PushNotification",
+      "RemoteTrigger",
+      "ReportFindings",
+      "ScheduleWakeup",
+      "CronCreate",
+      "CronDelete",
+      "CronList"
+    ]
+  },
+  "skillOverrides" : {
+    "google-workspace": "user-invocable-only",
+    "pptx": "user-invocable-only",
+    "docx": "user-invocable-only",
+    "morning": "user-invocable-only",
+    "pdf": "user-invocable-only",
+    "xlsx": "user-invocable-only",
+    "antithesis-agent-browser" : "user-invocable-only",
+    "antithesis-debug" : "user-invocable-only",
+    "antithesis-documentation" : "user-invocable-only",
+    "antithesis-launch" : "user-invocable-only",
+    "antithesis-query-logs" : "user-invocable-only",
+    "antithesis-research" : "user-invocable-only",
+    "antithesis-setup" : "user-invocable-only",
+    "antithesis-setup-k8s" : "user-invocable-only",
+    "antithesis-skills-feedback" : "user-invocable-only",
+    "antithesis-triage" : "user-invocable-only",
+    "antithesis-workload" : "user-invocable-only"
+  },
+  "statusLine" : {
+    "command" : "sh ~\/.claude\/statusline-command.sh",
+    "type" : "command"
+  },
+  "tui" : "fullscreen"
+}
