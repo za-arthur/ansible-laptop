@@ -17,6 +17,9 @@
 - name: "Import claude"
   import_tasks: "claude.yml"
 
+- name: "Import rex"
+  import_tasks: "rex.yml"
+
 - name: "Install rtk"
   community.general.homebrew:
     name: "rtk"

@@ -1,3 +1,5 @@
 ---
 nvim_config_repo: "git@github.com:za-arthur/nvim.git"
 
+rex_session_tree_repo: "git@github.com:za-arthur/rex-session-tree.git"
+rex_server_bin: "{{ local_home }}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"

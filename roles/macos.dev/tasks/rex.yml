@@ -1,0 +1,38 @@
+---
+- name: "Ensure the rex extensions dir exists"
+  file:
+    path: "{{ local_home }}/.config/rex/extensions"
+    state: directory
+
+- name: "Clone the rex-session-tree repository"
+  ansible.builtin.git:
+    repo: "{{ rex_session_tree_repo }}"
+    dest: "{{ local_home }}/sources/rex-session-tree"
+    version: "main"
+    update: false
+
+- name: "Create a symlink to the rex-session-tree extension"
+  file:
+    src: "{{ local_home }}/sources/rex-session-tree"
+    dest: "{{ local_home }}/.config/rex/extensions/rex-session-tree"
+    state: link
+  register: rex_extension_link
+
+- name: "Create a symlink to the rex init.lua file"
+  file:
+    src: "{{ role_path }}/files/config/rex/init.lua"
+    dest: "{{ local_home }}/.config/rex/init.lua"
+    state: link
+    force: true
+  register: rex_init_link
+
+- name: "Reload the rex config"
+  shell: |
+    rex_bin="$(command -v rex || true)"
+    if [ -z "$rex_bin" ]; then rex_bin="$REX_SERVER_BIN"; fi
+    "$rex_bin" --autostart=false config reload
+  environment:
+    REX_SERVER_BIN: "{{ rex_server_bin }}"
+  changed_when: false
+  failed_when: false
+  when: rex_extension_link is changed or rex_init_link is changed
